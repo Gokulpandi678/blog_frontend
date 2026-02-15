@@ -1,13 +1,15 @@
-import { useParams } from "react-router-dom";
+import { useLocation} from "react-router-dom";
 import { useSendOtpApi, useVerifyOtpApi } from "../../hooks/api/auth/useAuthMutation";
 import { useEffect, useState } from "react";
-
+import InputField from "../../components/common/ui/InputField";
+import Button from "../../components/common/ui/Button";
 
 const VerifyOtp = () => {
-    const { email } = useParams();
+    const location = useLocation();
     const sendOtp = useSendOtpApi();
     const verifyOtp = useVerifyOtpApi();
     const [otp, setOtp] = useState("");
+    const email = location?.state?.email;
 
     useEffect(() => {
         sendOtp.mutate({ email });

@@ -1,6 +1,7 @@
 import React from 'react'
 import InputField from '../common/ui/InputField'
 import Button from '../common/ui/Button'
+import GoogleOAuthButton from './GoogleOAuthButton';
 
 const AuthForm = ({
     handleSubmit,
@@ -8,8 +9,6 @@ const AuthForm = ({
     type,
     navigateTo
 }) => {
-
-    console.log(inputs)
 
     const isLogin = type === "login";
 
@@ -23,10 +22,22 @@ const AuthForm = ({
             <div className='flex flex-col gap-4 w-75'>
                 <form className='flex flex-col gap-4'>
                     {
-                        inputs.map((field) => <InputField key={field.label} label={field.label} value={field.value} onChange={field.onChange} name={field.name} error={field.error}/>)
+                        inputs.map((field) => <InputField 
+                            key={field.label} 
+                            label={field.label} 
+                            value={field.value} 
+                            onChange={field.onChange} 
+                            name={field.name} 
+                            error={field.error}
+                            type={field.name === "password" ? "password" : "text"}
+                        />)
                     }
-                    <Button name={isLogin ? "Login" : "Register"} onClick={handleSubmit}/>
+                    <Button name={isLogin ? "Login" : "Register"} onClick={handleSubmit} />
                 </form>
+
+                <div>
+                    <GoogleOAuthButton />
+                </div>
 
                 <h5 className='text-center'>
                     {isLogin ? "Don't have an account? " : "Already have an account? "}

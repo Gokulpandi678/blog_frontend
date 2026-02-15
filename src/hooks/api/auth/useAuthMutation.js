@@ -2,43 +2,44 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { authApi } from '../../../api/auth';
 import { storage } from '../../../utils/storage';
-import { queryKeys } from '../../../utils/queryKeys';
+import toast from 'react-hot-toast';
 
 // Login mutation
 export const useLoginApi = () => {
-  const queryClient = useQueryClient();
   const navigate = useNavigate();
-  
+
   return useMutation({
     mutationFn: authApi.login,
     onSuccess: (data) => {
       const token = data?.result?.token;
       const user = data?.result;
-      console.log(token && user)
-      if(token && user){ 
+
+      if (token && user) {
         storage.setToken(data?.result?.token);
       }
 
-      queryClient.invalidateQueries({ queryKey: queryKeys.auth.profile() });
-      
-      // Redirect to dashboard
       navigate('/');
     },
+    onError: (error) => {
+      toast.error(error?.response?.data?.message)
+    }
   });
 };
 
 // Register mutation
 export const useRegisterApi = () => {
   const navigate = useNavigate();
-  
+
   return useMutation({
     mutationFn: authApi.register,
     onSuccess: (data, variables) => {
-      // Navigate to OTP verification page
       setTimeout(() => {
-        navigate(`/verify-otp/${variables.email}`, { state: { email: variables.email } });
+        navigate(`/verify-otp`, { state: { email: variables.email } });
       }, 2000);
     },
+    onError: (error) => {
+      toast.error(error?.response?.data?.message)
+    }
   });
 };
 
@@ -49,20 +50,26 @@ export const useSendOtpApi = () => {
     onSuccess: (data, variables) => {
       console.log('OTP sent successfully to:', variables.email);
     },
+    onError: (error) => {
+      toast.error(error?.response?.data?.message)
+    }
   });
 };
 
 // Verify OTP mutation
 export const useVerifyOtpApi = () => {
   const navigate = useNavigate();
-  
+
   return useMutation({
     mutationFn: authApi.verifyOtp,
     onSuccess: () => {
-      navigate('/login', { 
-        state: { message: 'Email verified successfully! Please login.' } 
+      navigate('/login', {
+        state: { message: 'Email verified successfully! Please login.' }
       });
     },
+    onError: (error) => {
+      toast.error(error?.response?.data?.message)
+    }
   });
 };
 
@@ -73,6 +80,9 @@ export const useChangePasswordApi = () => {
     onSuccess: () => {
       alert('Password changed successfully!');
     },
+    onError: (error) => {
+      toast.error(error?.response?.data?.message)
+    }
   });
 };
 
@@ -83,6 +93,9 @@ export const useRefreshTokenApi = () => {
     onSuccess: (data) => {
       storage.setToken(data?.result?.token);
     },
+    onError: (error) => {
+      toast.error(error?.response?.data?.message)
+    }
   });
 };
 
@@ -90,7 +103,7 @@ export const useRefreshTokenApi = () => {
 export const useLogoutApi = () => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  
+
   return useMutation({
     mutationFn: async () => {
       storage.clearAuth();

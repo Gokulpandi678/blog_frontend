@@ -1,16 +1,21 @@
 import useForm from "../form/useForm";
-import { useAuth } from "../../context/AuthContext";
+import { useLoginApi } from "../api/auth/useAuthMutation";
 
 const useLogin = () => {
 
-  const { login } = useAuth();
+  const login = useLoginApi();
 
   const validationSchema = {
     email: {
       required: true,
       validate: (v) => v.includes("@") ? null : "Invalid email"
+    },
+    password: {
+      required: true
     }
   };
+
+  const loginFn = (data) => login.mutate(data);
 
   const form = useForm({
     initialValues: {
@@ -18,7 +23,7 @@ const useLogin = () => {
       password: ""
     },
     validationSchema,
-    onSubmit: login
+    onSubmit: loginFn
   });
 
   const inputFields = [
