@@ -1,15 +1,16 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import './App.css'
-import ErrorBoundary from './components/common/ErrorBoundary'
+import ErrorBoundary from './components/server/ErrorBoundary'
 import Login from './pages/auth/Login';
 import Home from './pages/dashboard/Home';
 import Register from './pages/auth/Register';
-import ThemeButton from './components/common/theme/ThemeButton';
 import { useProfileApi } from './hooks/api/auth/useAuthQuery';
 import VerifyOtp from './pages/auth/VerifyOtp';
 import { Toaster } from 'react-hot-toast';
 import OAuthCallback from './pages/auth/OAuthCallback';
-import LogoutButton from './components/auth/LogoutButton';
+import ServerDown from './components/server/ServerDown';
+import Navbar from './layouts/Navbar';
+import BlogEditingPage from './pages/blog/BlogEditingPage';
 
 const isAuthenticated = () => {
   const token = localStorage.getItem("token");
@@ -19,7 +20,12 @@ const isAuthenticated = () => {
 const PrivateRoute = ({ children }) => {
   const { error, isLoading } = useProfileApi();
   const status = error?.response?.status;
-  
+  const isNetworkError = error && !error.response;
+
+  if (isNetworkError) {
+    return <ServerDown />;
+  }
+
   if (!isAuthenticated()) {
     return <Navigate to="/login" />;
   }
@@ -28,7 +34,7 @@ const PrivateRoute = ({ children }) => {
     return <div>Loading...</div>;
   }
 
-  if (status === 401 || status === 403) {
+  if (status === 401 || status === 403 || status === 500) {
     return <Navigate to="/login" />;
   }
 
@@ -39,25 +45,25 @@ const PrivateRoute = ({ children }) => {
 function App() {
 
   return (
-    <ErrorBoundary>
-      <Toaster position='top-center'/>
-      <div className='flex items-center justify-end'>
-      <LogoutButton />
-      <ThemeButton />
-      </div>
-      <Routes>
+    <div className='m-2 font-serif'>
+      <ErrorBoundary>
+        <Toaster position='top-center' />
+        <Navbar />
+        <Routes>
 
-        {/* public routes */}
-        <Route path='/login' element={isAuthenticated() ? <Navigate to='/' /> : <Login />} />
-        <Route path='/register' element={<Register />} />
-        <Route path='/verify-otp' element={<VerifyOtp />} />
-        <Route path='/oauth/callback' element={<OAuthCallback />}/>
+          {/* public routes */}
+          <Route path='/login' element={isAuthenticated() ? <Navigate to='/' /> : <Login />} />
+          <Route path='/register' element={<Register />} />
+          <Route path='/verify-otp' element={<VerifyOtp />} />
+          <Route path='/oauth/callback' element={<OAuthCallback />} />
 
-        {/* private routes */}
-        <Route path='/' element={<PrivateRoute><Home /></PrivateRoute>} />
+          {/* private routes */}
+          <Route path='/' element={<PrivateRoute><Home /></PrivateRoute>} />
+          <Route path='/write-blog' element={<BlogEditingPage />}/>
 
-      </Routes>
-    </ErrorBoundary>
+        </Routes>
+      </ErrorBoundary>
+    </div>
   )
 }
 

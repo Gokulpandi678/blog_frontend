@@ -21,7 +21,7 @@ export const useLoginApi = () => {
       navigate('/');
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message)
+      toast.error(error?.response?.data?.message || "Something went wrong")
     }
   });
 };
@@ -38,7 +38,7 @@ export const useRegisterApi = () => {
       }, 2000);
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message)
+      toast.error(error?.response?.data?.message || "Something went wrong")
     }
   });
 };
@@ -51,7 +51,7 @@ export const useSendOtpApi = () => {
       console.log('OTP sent successfully to:', variables.email);
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message)
+      toast.error(error?.response?.data?.message || "Something went wrong")
     }
   });
 };
@@ -68,7 +68,7 @@ export const useVerifyOtpApi = () => {
       });
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message)
+      toast.error(error?.response?.data?.message || "Something went wrong")
     }
   });
 };
@@ -81,7 +81,7 @@ export const useChangePasswordApi = () => {
       alert('Password changed successfully!');
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message)
+      toast.error(error?.response?.data?.message || "Something went wrong")
     }
   });
 };
@@ -94,7 +94,7 @@ export const useRefreshTokenApi = () => {
       storage.setToken(data?.result?.token);
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message)
+      toast.error(error?.response?.data?.message || "Something went wrong")
     }
   });
 };
@@ -108,10 +108,18 @@ export const useLogoutApi = () => {
     mutationFn: async () => {
       storage.clearAuth();
       queryClient.clear();
+      await fetch("http://localhost:9037/oauth/google/logout", {
+        method: "GET",
+        credentials: "include",
+        redirect: "manual",
+      });
       return Promise.resolve();
     },
     onSuccess: () => {
-      navigate('/login');
+      setTimeout(() => {
+        navigate('/login');
+        toast.success("Logged out successfully")
+      }, 1500);
     },
   });
 };

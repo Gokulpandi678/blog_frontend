@@ -1,11 +1,12 @@
 import { createContext, useLayoutEffect, useState } from "react";
+import { storage } from "../utils/storage";
 
 export const ThemeContext = createContext(null);
 
 export const ThemeContextProvider = ({children}) => {
 
   const [theme, setTheme] = useState(() => {
-    const theme = localStorage.getItem("theme");
+    const theme = storage.getTheme();
     return theme ? theme : "light";
   })
   
@@ -16,7 +17,7 @@ export const ThemeContextProvider = ({children}) => {
   const toggleTheme = () => {
     document.documentElement.classList.toggle("dark");
     const theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-    localStorage.setItem('theme', theme);
+    storage.setTheme(theme);
     setTheme(theme);
   }
 

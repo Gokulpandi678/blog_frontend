@@ -57,7 +57,8 @@ const useRegister = () => {
 
   return {
     inputFields,
-    handleSubmit: form.handleSubmit
+    handleSubmit: form.handleSubmit,
+    isLoading:register.isPending
   };
 }
 

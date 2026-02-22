@@ -1,5 +1,5 @@
 const TOKEN_KEY = 'token';
-const REFRESH_TOKEN_KEY = 'refresh_token';
+const THEME_KEY = 'theme';
 const USER_KEY = 'user';
 
 export const storage = {
@@ -9,9 +9,9 @@ export const storage = {
   removeToken: () => localStorage.removeItem(TOKEN_KEY),
   
   // Refresh Token
-  getRefreshToken: () => localStorage.getItem(REFRESH_TOKEN_KEY),
-  setRefreshToken: (token) => localStorage.setItem(REFRESH_TOKEN_KEY, token),
-  removeRefreshToken: () => localStorage.removeItem(REFRESH_TOKEN_KEY),
+  getTheme: () => localStorage.getItem(THEME_KEY),
+  setTheme: (theme) => localStorage.setItem(THEME_KEY, theme),
+  removeTheme: () => localStorage.removeItem(THEME_KEY),
   
   // User
   getUser: () => {
@@ -24,7 +24,7 @@ export const storage = {
   // Clear all auth data
   clearAuth: () => {
     storage.removeToken();
-    storage.removeRefreshToken();
+    storage.removeTheme();
     storage.removeUser();
   }
 };

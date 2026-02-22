@@ -7,7 +7,8 @@ const AuthForm = ({
     handleSubmit,
     inputs,
     type,
-    navigateTo
+    navigateTo,
+    isLoading
 }) => {
 
     const isLogin = type === "login";
@@ -32,7 +33,7 @@ const AuthForm = ({
                             type={field.name === "password" ? "password" : "text"}
                         />)
                     }
-                    <Button name={isLogin ? "Login" : "Register"} onClick={handleSubmit} />
+                    <Button name={isLogin ? "Login" : "Register"} onClick={handleSubmit} isLoading = {isLoading}/>
                 </form>
 
                 <div>

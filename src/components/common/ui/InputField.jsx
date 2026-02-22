@@ -7,7 +7,9 @@ const InputField = ({
   onChange,
   name,
   error,
-  type = "text"
+  type = "text",
+  onKeyDown,
+  placeholder
 }) => {
 
   const [focus, setFocus] = useState(false);
@@ -26,12 +28,14 @@ const InputField = ({
         )}
         <input
           type={inputType}
-          className={`border-2 p-2 rounded focus:outline-none ${focus ? "border-accent" : error ? "border-[#d32f2f]" : "border-border"} dark:bg-background ${isPassword ? "pr-10" : ""}`}
+          className={`border-2 p-2 rounded focus:outline-none ${focus ? "border-accent" : error ? "border-[#d32f2f]" : "border-border"} dark:${isPassword ? "pr-10" : ""}`}
           onFocus={() => setFocus(true)}
           onBlur={() => setFocus(false)}
           value={value}
           name={name}
           onChange={onChange}
+          onKeyDown={onKeyDown}
+          placeholder={placeholder}
         />
 
         {isPassword && (

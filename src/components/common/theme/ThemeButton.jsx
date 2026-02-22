@@ -7,7 +7,7 @@ const ThemeButton = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
 
   return (
-    <button onClick={toggleTheme}>
+    <button onClick={toggleTheme} className='cursor-pointer'>
       {
         theme === "dark" ? <SunIcon /> : <MoonIcon />
       }

@@ -5,7 +5,7 @@ import useRegister from '../../hooks/auth/useRegister';
 
 const Register = () => {
   const navigate = useNavigate();
-  const { inputFields, handleSubmit} = useRegister();
+  const { inputFields, handleSubmit, isLoading} = useRegister();
 
   return (
     <div className='h-screen flex justify-center items-center font-serif'>
@@ -14,6 +14,7 @@ const Register = () => {
         inputs={inputFields} 
         type="register" 
         navigateTo={() => navigate("/login")} 
+        isLoading={isLoading}
       />
       <LoginBanner />
     </div>

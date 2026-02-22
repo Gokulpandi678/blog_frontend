@@ -19,7 +19,7 @@ const OAuthCallback = () => {
 
         if (token) {
             storage.setToken(token);
-            // queryClient.invalidateQueries({ queryKey: queryKeys.auth.profile() });
+            // queryClient.invalidateQueries({  queryKey: queryKeys.auth.profile() });
             toast.success("Logged in with Google!");
             navigate("/", { replace: true });
         } else {

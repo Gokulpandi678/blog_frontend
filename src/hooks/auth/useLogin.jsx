@@ -15,7 +15,9 @@ const useLogin = () => {
     }
   };
 
-  const loginFn = (data) => login.mutate(data);
+  const loginFn = (data) => {
+    login.mutate(data);
+  }
 
   const form = useForm({
     initialValues: {
@@ -45,7 +47,8 @@ const useLogin = () => {
 
   return {
     inputFields,
-    handleSubmit: form.handleSubmit
+    handleSubmit: form.handleSubmit,
+    isLoading:login.isPending
   };
 };
 
